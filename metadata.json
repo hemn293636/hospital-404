@@ -1,0 +1,6 @@
+{
+  "name": "نەخۆشخانەی ٤٠٤",
+  "description": "یاریەکی ترسناکی 3D لە ناو نەخۆشخانەیەکی جێهێڵراو بە لایت، چەکمەجەی جووڵاو، گەڕان بەدوای کلیل و دیمەنی ترسناک",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

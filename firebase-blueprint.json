@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "A private online multiplayer horror room identified by a 6-character uppercase alphanumeric code.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "Firebase Auth UID of the room creator." },
+        "roomCode": { "type": "string", "description": "6-character uppercase alphanumeric room code matching the document ID." },
+        "status": { "type": "string", "enum": ["waiting", "playing", "escaped"], "description": "Current lifecycle state of the room." },
+        "memberUids": { "type": "array", "items": { "type": "string" }, "description": "UIDs of players currently in the room (max 15)." },
+        "unlockedDoors": { "type": "array", "items": { "type": "string" }, "description": "Door IDs unlocked by players in this room (max 20)." },
+        "openedDrawers": { "type": "array", "items": { "type": "string" }, "description": "Drawer IDs opened by players in this room (max 40)." },
+        "collectedKeys": { "type": "array", "items": { "type": "string" }, "description": "Key/item IDs collected in this room (max 12)." },
+        "breakerOn": { "type": "boolean", "description": "Whether the emergency power breaker has been flipped on." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when the room was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of the last room state update." }
+      },
+      "required": [
+        "hostId",
+        "roomCode",
+        "status",
+        "memberUids",
+        "unlockedDoors",
+        "openedDrawers",
+        "collectedKeys",
+        "breakerOn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Real-time player state inside a private multiplayer room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Player chosen display name (1..24 characters)." },
+        "x": { "type": "number", "description": "World X position." },
+        "y": { "type": "number", "description": "World Y position." },
+        "z": { "type": "number", "description": "World Z position." },
+        "yaw": { "type": "number", "description": "Camera yaw in radians." },
+        "pitch": { "type": "number", "description": "Camera pitch in radians." },
+        "flashOn": { "type": "boolean", "description": "Whether the player flashlight is currently switched on." },
+        "crouching": { "type": "boolean", "description": "Whether the player is crouching." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of the last player transform update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "x",
+        "y",
+        "z",
+        "yaw",
+        "pitch",
+        "flashOn",
+        "crouching",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Private multiplayer hospital room keyed by 6-char room code."
+    },
+    "/rooms/{roomCode}/players/{userId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Active players inside a private room keyed by Firebase Auth UID."
+    }
+  }
+}
